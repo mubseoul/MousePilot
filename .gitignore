@@ -1,0 +1,10 @@
+.DS_Store
+.AppleDouble
+
+# Local build output
+build/
+dist/
+*.zip
+
+# Original generation output; the final icon assets are tracked.
+Assets/MousePilot-Generated.png

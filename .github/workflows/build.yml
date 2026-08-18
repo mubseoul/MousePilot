@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build and test
+        run: ./build.sh dist
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: MousePilot
+          path: dist/*.zip
+          if-no-files-found: error
